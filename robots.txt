@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://koyanicpa.com/sitemap.xml
