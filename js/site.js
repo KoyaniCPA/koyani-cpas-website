@@ -17,8 +17,8 @@
   /* ---------- Policy panels ---------- */
   var POL = {
     privacy: ['Privacy policy',
-      '<h3>What we collect</h3><p>We only receive the information you choose to send us by email, phone or the inquiry you prepare on this site, such as your name, email address, phone number, the service you need and any details you include.</p>' +
-      '<h3>How the inquiry form works</h3><p>The form on this site does not store or transmit anything. It prepares a message on your device, and nothing reaches us unless you send it yourself from your own email account. Your email provider handles that message under its own privacy terms.</p>' +
+      '<h3>What we collect</h3><p>We only receive the information you choose to send us by email, phone or the inquiry form on this site, such as your name, email address, phone number, the service you need and any details you include.</p>' +
+      '<h3>How the inquiry form works</h3><p>When you press Submit, the details you entered are sent to us by email. Our form is delivered through Google (Google Apps Script and Gmail), which processes the message under its own privacy terms. This website itself does not keep a copy.</p>' +
       '<h3>How we use it</h3><p>We use your contact details to respond to your inquiry, discuss your needs and provide the services you engage us for. We do not sell your information or use it for marketing without your separate permission.</p>' +
       '<h3>Sensitive information</h3><p>Please do not send Social Security numbers, account numbers, tax returns or other sensitive documents through general email or the inquiry form. Once we connect, we will agree on a suitable way to share documents.</p>' +
       '<h3>Client confidentiality</h3><p>Client information is kept confidential in line with the professional standards that apply to Certified Public Accountants, and is shared only as needed to perform our services or as required by law.</p>' +
@@ -51,7 +51,7 @@
       b.addEventListener('click', function () {
         var p = POL[b.dataset.policy];
         document.getElementById('policy-title').textContent = p[0];
-        document.getElementById('policy-body').innerHTML = p[1] + '<p class="updated">Last updated October 2026</p>';
+        document.getElementById('policy-body').innerHTML = p[1] + '<p class="updated">Last updated December 2026</p>';
         if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
         dlg.scrollTop = 0;
       });
@@ -100,43 +100,43 @@
     msg.hidden = ok;
     return ok;
   };
-  var out = $('f-result'), txt = $('f-text'), status = $('f-status');
+  // Google Apps Script that emails the inquiry to us. The address is public by design.
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwX5iU67Kki0SEjHehxJTx2Fo70dd_Z1ZAYwG1rPQCval0ITH88Nm3Bkzg1LgZc2A/exec';
+  var CALL = ' Please call (502) 509-5794 or email info@koyanicpa.com.';
+  var REASONS = {
+    ssn: 'Your message looks like it contains a Social Security number. Please remove it and submit again.',
+    invalid: 'Something in the form was not accepted. Please check your details and try again.'
+  };
+  var out = $('f-result'), fail = $('f-fail'), send = $('f-send');
+  var setBusy = function (b) { send.disabled = b; send.textContent = b ? 'Sending...' : 'Submit'; };
+  var showFail = function (t) { fail.textContent = t; fail.hidden = false; };
 
   form.addEventListener('input', function (e) {
-    // The prepared email no longer matches the form, so hide it until it is written again.
-    out.hidden = true;
     RULES.forEach(function (r) { if (r[0] === e.target.id && e.target.getAttribute('aria-invalid')) check(r); });
   });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (send.disabled) return;
+    fail.hidden = true;
     var bad = RULES.filter(function (r) { return !check(r); });
-    if (bad.length) { out.hidden = true; $(bad[0][0]).focus(); return; }
+    if (bad.length) { $(bad[0][0]).focus(); return; }
     var v = function (id) { return $(id).value.trim(); };
-    var type = v('f-type'), svc = v('f-service'), subject = type + ': ' + svc;
-    var body = ['Hello Koyani CPA,', '',
-      type + ' for ' + svc + '.', '',
-      'Name: ' + (v('f-name') || 'Not provided'),
-      'Email: ' + v('f-email'),
-      'Phone: ' + (v('f-phone') || 'Not provided'), '',
-      v('f-msg') || '(No additional details)', '',
-      'Thank you.'].join('\n');
-    txt.textContent = body;
-    status.textContent = '';
-    var s = encodeURIComponent(subject), b = encodeURIComponent(body.replace(/\r?\n/g, '\r\n'));
-    $('f-mail').href = 'mailto:info@koyanicpa.com?subject=' + s + '&body=' + b;
-    $('f-gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=info@koyanicpa.com&su=' + s + '&body=' + b;
-    out.hidden = false;
-    out.focus();
-  });
-
-  $('f-copy').addEventListener('click', function () {
-    var done = function () { status.textContent = 'Copied. Paste it into an email to info@koyanicpa.com.'; };
-    var fallback = function () {
-      var r = document.createRange(), s = getSelection();
-      r.selectNodeContents(txt); s.removeAllRanges(); s.addRange(r);
-      status.textContent = 'The text is selected. Press copy on your device.';
-    };
-    try { navigator.clipboard.writeText(txt.textContent).then(done, fallback); } catch (e) { fallback(); }
+    var data = { name: v('f-name'), email: v('f-email'), phone: v('f-phone'), service: v('f-service'), type: v('f-type'),
+      message: v('f-msg'), agree: true, company_fax: v('f-fax') };
+    if (/\b\d{3}[- ]\d{2}[- ]\d{4}\b/.test(data.name + ' ' + data.phone + ' ' + data.message)) { showFail(REASONS.ssn); return; }
+    setBusy(true);
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 30000);
+    // Sent as plain text because Apps Script cannot answer the browser's JSON preflight request.
+    fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(data), signal: stop.signal })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r.ok) { showFail(REASONS[r.reason] || 'We could not send your inquiry.' + CALL); return; }
+        $('f-to').textContent = data.email;
+        form.reset(); form.hidden = true; out.hidden = false;
+        out.focus({ preventScroll: true }); out.scrollIntoView({ block: 'center', behavior: 'instant' });
+      })
+      .catch(function () { showFail('We could not confirm that your inquiry was sent.' + CALL); })
+      .then(function () { clearTimeout(timer); setBusy(false); });
   });
 })();
