@@ -34,8 +34,7 @@
     refund: ['Refund policy',
       '<h3>Fees</h3><p>Fees are agreed with you before work begins and are set out in your engagement terms.</p>' +
       '<h3>Before work starts</h3><p>If you cancel an engagement before any work has been performed, any amount you prepaid will be refunded.</p>' +
-      '<h3>After work starts</h3><p>Once work is underway, fees cover the time and effort already spent. If you end an engagement partway through, you will be charged only for work completed up to that point, and any remaining prepaid balance will be refunded.</p>' +
-      '<h3>Concerns</h3><p>If you are not satisfied with our work, contact us at info@koyanicpa.com or (502) 509-5794 and we will work with you to address it.</p>'],
+      '<h3>After work starts</h3><p>Once work is underway, fees cover the time and effort already spent. If you end an engagement partway through, you will be charged only for work completed up to that point, and any remaining prepaid balance will be refunded.</p>'],
     cookies: ['Cookie policy',
       '<h3>Our approach</h3><p>This site does not use analytics, tracking or advertising cookies.</p>' +
       '<h3>Essential cookies</h3><p>The services that host this site may set essential cookies needed to deliver pages securely and keep the site running. These cannot be switched off from the site.</p>' +
