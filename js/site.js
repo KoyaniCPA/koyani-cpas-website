@@ -1,4 +1,4 @@
-/* Koyani CPAs site script: mobile menu, policy panels, inquiry form */
+/* Koyani CPA site script: mobile menu, policy panels, inquiry form */
 (function () {
   /* ---------- Mobile menu ---------- */
   var btn = document.getElementById('menu-btn'), nav = document.getElementById('nav');
@@ -26,7 +26,7 @@
       '<h3>Protecting client information</h3><p>We use administrative, technical and physical safeguards designed to protect the personal and financial information clients share with us. Clients receive our privacy notice when an engagement begins.</p>' +
       '<h3>Contact</h3><p>Questions about this policy can be sent to info@koyanicpa.com or (502) 509-5794.</p>'],
     terms: ['Terms of service',
-      '<h3>About this site</h3><p>This website provides general information about Koyani CPAs and its services. Its content is not tax, accounting or legal advice for your specific situation.</p>' +
+      '<h3>About this site</h3><p>This website provides general information about Koyani CPA and its services. Its content is not tax, accounting or legal advice for your specific situation.</p>' +
       '<h3>No client relationship</h3><p>Visiting this site, sending an inquiry or speaking with us does not create a client relationship. An engagement begins only once we both agree to the scope of work, usually in a written engagement letter.</p>' +
       '<h3>Appointments and quotes</h3><p>Appointment requests are subject to confirmation. Quotes depend on the scope and complexity of the work and are confirmed before work begins.</p>' +
       '<h3>Accuracy</h3><p>We aim to keep this site accurate and current, but tax rules and deadlines change. Please confirm anything that affects a decision with us directly.</p>' +
@@ -114,7 +114,7 @@
     if (bad.length) { out.hidden = true; $(bad[0][0]).focus(); return; }
     var v = function (id) { return $(id).value.trim(); };
     var type = v('f-type'), svc = v('f-service'), subject = type + ': ' + svc;
-    var body = ['Hello Koyani CPAs,', '',
+    var body = ['Hello Koyani CPA,', '',
       type + ' for ' + svc + '.', '',
       'Name: ' + (v('f-name') || 'Not provided'),
       'Email: ' + v('f-email'),
