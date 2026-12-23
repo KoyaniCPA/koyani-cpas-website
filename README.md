@@ -1,4 +1,4 @@
-# Koyani CPAs website
+# Koyani CPA website
 
 Plain HTML, CSS and JavaScript. No build step, no server, no paid services.
 
@@ -11,7 +11,7 @@ Plain HTML, CSS and JavaScript. No build step, no server, no paid services.
 
 ## Common changes
 - The header and footer are repeated in every page, so change them in all seven HTML files.
-- Firm name: find and replace "Koyani CPAs" and "Koyani <span>CPAs</span>" in every HTML file, js/site.js and css/site.css. img/share.jpg also shows the name.
+- Firm name: find and replace "Koyani CPA" and "Koyani <span>CPA</span>" in every HTML file, js/site.js and css/site.css. img/share.jpg also shows the name.
 - Tax dates: index.html, in the "dates" section. Change both data-date and datetime. Update them every year.
 - FAQs: change the visible answer and the matching text in the script block at the top of faq.html.
 
