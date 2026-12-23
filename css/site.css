@@ -1,6 +1,6 @@
 /* Hallmark check: the project's own system, redesign: polish. Evergreen and gold on white, kept at the owner's request. */
 /* waive 7b: white base is the brand */
-/* Koyani CPAs site styles. Colors and fonts are set once, here at the top. */
+/* Koyani CPA site styles. Colors and fonts are set once, here at the top. */
 @font-face{font-family:"Source Serif 4";src:url(../fonts/source-serif-4.woff2) format("woff2");font-weight:400 600;font-display:swap}
 @font-face{font-family:"Koyani Logo";src:url(../fonts/logo.woff2) format("woff2");font-weight:400 600;font-display:swap}
 @font-face{font-family:"Public Sans";src:url(../fonts/public-sans.woff2) format("woff2");font-weight:400 600;font-display:swap}
