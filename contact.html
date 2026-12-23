@@ -78,9 +78,10 @@
 </div></section>
 
 <section class="block"><div class="wrap contact-grid">
+  <div>
   <form id="inquiry" novalidate>
     <h2>How can we help?</h2>
-    <p class="hint">Fill this in and we will write the email for you. You review it and send it from your own email account.</p>
+    <p class="hint">Send us a few details and we will reply by email or phone.</p>
     <noscript><p class="warn">This form needs JavaScript. Please email <a href="mailto:info@koyanicpa.com">info@koyanicpa.com</a> or call <a href="tel:+15025095794">(502) 509-5794</a> instead.</p></noscript>
     <div class="row">
       <div class="field"><label for="f-name">Name <span class="opt">(optional)</span></label><input id="f-name" name="name" autocomplete="name"></div>
@@ -100,19 +101,15 @@
     <p class="warn" id="f-warn">Please do not include Social Security numbers, account numbers or other sensitive tax or financial information.</p>
     <div class="check"><input id="f-c1" type="checkbox" required aria-describedby="e-c1"><div><label for="f-c1">I agree that Koyani CPA may use the contact details I send to respond to this inquiry. This is not consent to marketing.</label> <span>I have read the <button type="button" class="inline-link" data-policy="privacy">Privacy policy</button>.</span><p class="err" id="e-c1" hidden></p></div></div>
     <div class="check"><input id="f-c2" type="checkbox" required aria-describedby="e-c2"><div><label for="f-c2">I agree to the Terms of service.</label> <button type="button" class="inline-link" data-policy="terms">Read the terms</button><p class="err" id="e-c2" hidden></p></div></div>
-    <div class="form-actions"><button class="btn btn-primary" type="submit">Write my email</button></div>
-    <div class="result" id="f-result" tabindex="-1" role="region" aria-labelledby="f-ready" hidden>
-      <h3 id="f-ready">Your email is ready, but not sent yet</h3>
-      <p>Open it in your email and press send. If nothing opens, copy the text and send it to <a href="mailto:info@koyanicpa.com">info@koyanicpa.com</a>.</p>
-      <div class="form-actions">
-        <a class="btn btn-primary" id="f-mail" href="mailto:info@koyanicpa.com">Open in email app</a>
-        <a class="btn btn-ghost" id="f-gmail" href="https://mail.google.com/" target="_blank" rel="noopener noreferrer">Open in Gmail<span class="sr"> (new tab)</span></a>
-        <button class="btn btn-ghost" type="button" id="f-copy">Copy text</button>
-      </div>
-      <p class="copy-status" id="f-status" role="status"></p>
-      <pre id="f-text" tabindex="0" aria-label="Your email text"></pre>
-    </div>
+    <div class="trap" aria-hidden="true"><label for="f-fax">Leave this empty</label><input id="f-fax" name="company_fax" tabindex="-1" autocomplete="off"></div>
+    <div class="form-actions"><button class="btn btn-primary" type="submit" id="f-send">Submit</button></div>
+    <p class="form-fail" id="f-fail" role="alert" hidden></p>
   </form>
+  <div class="result" id="f-result" tabindex="-1" role="status" hidden>
+    <h2>Thank you. We received your inquiry.</h2>
+    <p>We will reply to <strong id="f-to"></strong>. If you need us sooner, call <a href="tel:+15025095794">(502) 509-5794</a>.</p>
+  </div>
+  </div>
 
   <div class="contact-aside">
     <h2>Prefer to talk?</h2>

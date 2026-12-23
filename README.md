@@ -6,6 +6,7 @@ Plain HTML, CSS and JavaScript. No build step, no server, no paid services.
 - index.html, services.html, about.html, who-we-serve.html, faq.html, contact.html, 404.html: the pages
 - css/site.css: all styles (colors and fonts are set at the top under :root)
 - js/site.js: phone menu, policy text, next tax date, contact form
+- Contact form: js/site.js posts to a Google Apps Script (ENDPOINT) that emails the inquiry. If the script is redeployed at a new address, update ENDPOINT.
 - img/, fonts/, favicon.svg: photo, share image, icons and fonts
 - CNAME: the custom domain for GitHub Pages
 
