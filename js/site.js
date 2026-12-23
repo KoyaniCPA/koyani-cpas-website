@@ -38,11 +38,7 @@
     cookies: ['Cookie policy',
       '<h3>Our approach</h3><p>This site does not use analytics, tracking or advertising cookies.</p>' +
       '<h3>Essential cookies</h3><p>The services that host this site may set essential cookies needed to deliver pages securely and keep the site running. These cannot be switched off from the site.</p>' +
-      '<h3>Your choices</h3><p>You can block or delete cookies in your browser settings at any time. Blocking essential cookies may affect how the site works.</p>'],
-    deletion: ['Request data deletion',
-      '<p>You can ask us to delete the personal information you have sent us, such as inquiry emails and contact details.</p>' +
-      '<h3>How to ask</h3><p>Email info@koyanicpa.com with the subject line “Data deletion request” and include the name and email address you used to contact us. You can also call (502) 509-5794.</p>' +
-      '<h3>What happens next</h3><p>We will confirm your request and let you know once your information has been deleted. Some records connected to services we provided may need to be kept to meet professional or legal record keeping requirements, and we will tell you if that applies.</p>']
+      '<h3>Your choices</h3><p>You can block or delete cookies in your browser settings at any time. Blocking essential cookies may affect how the site works.</p>']
   };
   var dlg = document.getElementById('policy');
   if (dlg) {
